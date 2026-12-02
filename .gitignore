@@ -1,0 +1,24 @@
+# Environnements virtuels
+.venv/
+venv/
+
+# Fichiers temporaires de Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# Tests et outils
+.pytest_cache/
+.coverage
+
+# Notebooks : points de sauvegarde automatiques
+.ipynb_checkpoints/
+
+# Sorties générées par le code
+results/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
