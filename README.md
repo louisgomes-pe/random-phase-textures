@@ -1,4 +1,5 @@
 # random-phase-textures
+[![Tests](https://github.com/louisgomes-pe/random-phase-textures/actions/workflows/tests.yml/badge.svg)](https://github.com/louisgomes-pe/random-phase-textures/actions/workflows/tests.yml)
 
 Texture synthesis with random phase noise (RPN), following
 Galerne, Gousseau and Morel (2011).
