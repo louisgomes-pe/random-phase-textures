@@ -90,3 +90,68 @@ def rpn_gray(
         rpn = np.clip(rpn, 0.0, 1.0)
 
     return rpn
+
+
+def rpn_color(
+    img: NDArray[np.float64],
+    seed: int | None = None,
+    clip: bool = False,
+) -> NDArray[np.float64]:
+    """Generate a random phase image from a color image.
+
+    The same random phase is added to every channel, which preserves the
+    colors of the input image.
+
+    Parameters
+    ----------
+    img : NDArray[np.float64]
+        Input image of shape (height, width, channels), with values in [0, 1].
+    seed : int or None, optional
+        Seed of the random number generator. The same seed gives the same
+        output. Defaults to None.
+    clip : bool, optional
+        If True, clip the output to [0, 1] so that it can be displayed.
+        Defaults to False.
+
+    Returns
+    -------
+    NDArray[np.float64]
+        Random phase image with the same shape as `img`.
+
+    Raises
+    ------
+    ValueError
+        If `img` is not a 3D array.
+
+    Notes
+    -----
+    Each channel c is transformed as X_c = IDFT(DFT(img_c) * exp(i * theta)),
+    with the same phase theta for every channel. The cross-spectrum between two
+    channels, DFT(X_c) * conj(DFT(X_c')), is then equal to that of the input,
+    because exp(i * theta) * exp(-i * theta) = 1. The correlations between
+    channels, and hence the colors, are preserved. Drawing an independent phase
+    for each channel would destroy them.
+
+    Clipping breaks the exact preservation of these statistics.
+    """
+    img = np.asarray(img, dtype=np.float64)
+    if img.ndim != 3:
+        raise ValueError(f"Input array must be 3D. Got array of dimension {img.ndim}.")
+
+    rng = np.random.default_rng(seed)
+    phase = random_phase(img.shape[:2], rng)
+    # shape (height, width, 1) so it broadcasts over the channels
+    phase = phase[..., None]
+
+    img_dft = np.fft.fft2(img, axes=(0, 1))
+    # The same phase is added to the phase of every color channel,
+    # the crossed spectrum is conserved, so the colors are too.
+    rpn_dft = img_dft * np.exp(1j * phase)
+    # The phase is odd, so the inverse DFT is real up to rounding errors
+    # (about 1e-16): taking the real part discards no information.
+    rpn = np.real(np.fft.ifft2(rpn_dft, axes=(0, 1)))
+
+    if clip:
+        rpn = np.clip(rpn, 0.0, 1.0)
+
+    return rpn
