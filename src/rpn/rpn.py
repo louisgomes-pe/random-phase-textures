@@ -74,9 +74,7 @@ def rpn_gray(
     """
     img = np.asarray(img, dtype=np.float64)
     if img.ndim != 2:
-        raise ValueError(
-            f"Input array must be 2D. Got array of dimension {img.ndim}."
-        )
+        raise ValueError(f"Input array must be 2D. Got array of dimension {img.ndim}.")
 
     rng = np.random.default_rng(seed)
     phase = random_phase(img.shape, rng)
