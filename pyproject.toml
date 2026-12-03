@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "random-phase-textures"
+version = "0.1.0"
+description = "Random phase noise texture synthesis (Galerne, Gousseau and Morel, 2011)"
+requires-python = ">=3.9"
+authors = [
+    { name = "Louis Gomes Pereira", email = "gomespereiralouis@gmail.com" },
+]
+dependencies = [
+    "numpy>=1.22",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+]
+demo = [
+    "matplotlib",
+    "jupyter",
+]
