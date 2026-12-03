@@ -18,8 +18,6 @@ $\theta$ is taken from the DFT of a Gaussian white noise, so that it is odd and
 $X$ is real. Its value at the zero frequency is set to $0$, so that $X$ has the
 same mean as $u$.
 
-## What is preserved, and what is not
-
 The RPN keeps the Fourier modulus exactly. By Parseval's theorem, the energy is
 unchanged, and since the mean is also preserved, so is the variance. The
 autocorrelation, which is the inverse DFT of the squared modulus, is preserved
