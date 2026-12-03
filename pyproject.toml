@@ -6,6 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "random-phase-textures"
 version = "0.1.0"
 description = "Random phase noise texture synthesis (Galerne, Gousseau and Morel, 2011)"
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.9"
 authors = [
     { name = "Louis Gomes Pereira", email = "gomespereiralouis@gmail.com" },
